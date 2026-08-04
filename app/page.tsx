@@ -107,28 +107,31 @@ export default function Home() {
         </a>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-copy">
-          <p className="eyebrow"><span>Ahmedabad</span> · Luxury floral studio</p>
-          <h1>Flowers<br />that <em>feel</em><br />like <span className="love-pill">love.</span></h1>
-          <p className="hero-intro">Designer bouquets and joy-filled arrangements, handcrafted to make somebody’s whole day.</p>
-          <div className="hero-actions">
-            <a className="button button-dark" href={instagram} target="_blank" rel="noreferrer">Start your order <span>↗</span></a>
-            <a className="text-link" href="#gallery">See the flowers <span>↓</span></a>
-          </div>
+      <section className="campaign-hero" id="top">
+        <h1 className="sr-only">L’Amour Flowers — Flowers that feel like love</h1>
+        <div className="campaign-art">
+          <Image
+            src="/og.png"
+            alt="L’Amour Flowers campaign featuring pink roses, lilies, daisies and a sunflower"
+            width={1792}
+            height={896}
+            priority
+            unoptimized
+            sizes="100vw"
+          />
         </div>
-
-        <div className="hero-art" aria-label="A signature L’Amour floral arrangement">
-          <div className="sun-bubble" aria-hidden="true">✽</div>
-          <div className="hero-photo-wrap">
-            <Image className="hero-photo" src="/flowers/pastel-box.jpg" alt="Colourful L’Amour flower arrangement in a pink handled box" fill priority unoptimized sizes="(max-width: 800px) 86vw, 43vw" />
+        <div className="campaign-actions">
+          <div>
+            <span>Luxury floral studio · Ahmedabad</span>
+            <p>Handcrafted bouquets for feelings too beautiful to leave unsaid.</p>
           </div>
-          <div className="clay-tag tag-one">made<br />with care</div>
-          <div className="clay-tag tag-two">fresh<br />&amp; joyful</div>
-          <div className="scribble" aria-hidden="true">a little<br />magic →</div>
+          <div className="campaign-buttons">
+            <a className="button campaign-button" href={instagram} target="_blank" rel="noreferrer">Start your order <span>↗</span></a>
+            <a className="campaign-link" href="#flower-guide">Find your flower <span>↓</span></a>
+          </div>
         </div>
         <div className="marquee" aria-hidden="true">
-          <div><span>HANDCRAFTED IN AHMEDABAD</span><b>✿</b><span>DESIGNER BOUQUETS</span><b>✿</b><span>DOORSTEP DELIVERY</span><b>✿</b><span>HANDCRAFTED IN AHMEDABAD</span></div>
+          <div><span>HANDCRAFTED IN AHMEDABAD</span><b>✿</b><span>DESIGNER BOUQUETS</span><b>✿</b><span>DOORSTEP DELIVERY</span></div>
         </div>
       </section>
 
