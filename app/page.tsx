@@ -32,6 +32,62 @@ const gallery = [
   { src: "/flowers/rose-craft.jpg", alt: "Florist handcrafting a dense pink rose arrangement", className: "gallery-f" },
 ];
 
+const flowerGuide = [
+  {
+    name: "Garden roses",
+    botanical: "Rosa",
+    image: "/flowers/rose-craft.jpg",
+    meaning: "Love · gratitude · admiration",
+    specialty: "Velvety layers, nuanced colour and a timeless sense of romance.",
+    availability: "Often available year-round; premium shades need advance notice.",
+    rarity: "Classic / select varieties",
+    occasions: "Anniversaries · proposals · heartfelt thank-yous",
+    color: "rose",
+  },
+  {
+    name: "Pink lilies",
+    botanical: "Lilium",
+    image: "/flowers/pink-lilies.jpg",
+    meaning: "Admiration · compassion · abundance",
+    specialty: "Sculptural blooms that open slowly and become more dramatic each day.",
+    availability: "Best through cooler months; pre-ordering is recommended.",
+    rarity: "Select seasonal stem",
+    occasions: "Milestone birthdays · new beginnings · just because",
+    color: "lily",
+  },
+  {
+    name: "Sunflowers",
+    botanical: "Helianthus",
+    image: "/flowers/sunflower-box.jpg",
+    meaning: "Joy · loyalty · adoration",
+    specialty: "A bold, high-contrast bloom that instantly brings warmth and energy.",
+    availability: "Seasonal and market-led; please confirm when ordering.",
+    rarity: "Statement seasonal",
+    occasions: "Congratulations · cheering up · friendship",
+    color: "sun",
+  },
+  {
+    name: "Gerberas",
+    botanical: "Gerbera jamesonii",
+    image: "/flowers/pastel-box.jpg",
+    meaning: "Cheerfulness · optimism · delight",
+    specialty: "Clean graphic petals and a playful spectrum of joyful colours.",
+    availability: "Usually available across seasons in a changing colour palette.",
+    rarity: "Studio favourite",
+    occasions: "Birthdays · celebrations · bright little surprises",
+    color: "gerbera",
+  },
+];
+
+const occasions = [
+  { icon: "♥", title: "Romantic love", flowers: "Roses + lilies", note: "Layered, expressive and impossible to ignore." },
+  { icon: "☀", title: "Birthday joy", flowers: "Gerberas + sunflowers", note: "Colour-forward flowers with instant happy energy." },
+  { icon: "✦", title: "Congratulations", flowers: "Sunflowers + bold roses", note: "A confident arrangement for a brilliant new chapter." },
+  { icon: "∞", title: "Thank you", flowers: "Pink roses + seasonal whites", note: "Graceful flowers that communicate heartfelt gratitude." },
+  { icon: "↗", title: "New beginnings", flowers: "Lilies + fresh greens", note: "Airy, sculptural and full of possibility." },
+  { icon: "☺", title: "Just because", flowers: "Suravi’s seasonal pick", note: "The best kind of surprise needs no calendar date." },
+];
+
 export default function Home() {
   return (
     <main>
@@ -42,6 +98,7 @@ export default function Home() {
         </a>
         <nav aria-label="Primary navigation">
           <a href="#collections">Collections</a>
+          <a href="#flower-guide">Flower guide</a>
           <a href="#story">Our studio</a>
           <a href="#order">How to order</a>
         </nav>
@@ -127,6 +184,75 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="flower-guide section-pad" id="flower-guide">
+        <div className="guide-heading">
+          <div>
+            <p className="eyebrow">Suravi’s flower notes</p>
+            <h2>Meet your<br /><em>main characters.</em></h2>
+          </div>
+          <div className="guide-intro">
+            <p>Every stem brings its own mood, movement and meaning. Use this guide to find the flower that says what you feel—or let our botanist choose the most beautiful market-fresh combination.</p>
+            <span>Availability is indicative and changes with season, weather and flower-market supply.</span>
+          </div>
+        </div>
+
+        <div className="flower-card-grid">
+          {flowerGuide.map((flower, index) => (
+            <article className={`flower-card ${flower.color}`} key={flower.name}>
+              <div className="flower-card-image">
+                <Image src={flower.image} alt={`${flower.name} arranged by L’Amour Flowers`} fill unoptimized sizes="(max-width: 700px) 90vw, 42vw" />
+                <span className="flower-index">0{index + 1}</span>
+                <span className="rarity-badge">{flower.rarity}</span>
+              </div>
+              <div className="flower-card-body">
+                <p className="botanical">{flower.botanical}</p>
+                <h3>{flower.name}</h3>
+                <p className="flower-meaning">{flower.meaning}</p>
+                <div className="flower-details">
+                  <div><span>Speciality</span><p>{flower.specialty}</p></div>
+                  <div><span>Availability</span><p>{flower.availability}</p></div>
+                  <div><span>Beautiful for</span><p>{flower.occasions}</p></div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="occasion-guide section-pad" id="occasion-guide">
+        <div className="occasion-top">
+          <div>
+            <p className="eyebrow">The occasion compass</p>
+            <h2>What should<br />I send <em>when?</em></h2>
+          </div>
+          <p>Think less about rules and more about intention. Choose the feeling you want to leave behind; we’ll translate it into flowers.</p>
+        </div>
+        <div className="occasion-grid">
+          {occasions.map((occasion) => (
+            <article key={occasion.title}>
+              <span className="occasion-icon" aria-hidden="true">{occasion.icon}</span>
+              <p>{occasion.title}</p>
+              <h3>{occasion.flowers}</h3>
+              <small>{occasion.note}</small>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="why-flowers">
+        <div className="why-copy">
+          <p className="eyebrow">Why flowers?</p>
+          <h2>Because feelings<br />deserve <em>form.</em></h2>
+          <p className="why-lead">Flowers make an invisible feeling visible. They arrive as colour, scent and surprise—and turn an ordinary day into a story worth remembering.</p>
+          <a className="button button-dark" href={instagram} target="_blank" rel="noreferrer">Send a feeling <span>↗</span></a>
+        </div>
+        <div className="why-reasons">
+          <article><span>01</span><div><h3>Say what words cannot</h3><p>A thoughtful bouquet carries love, pride, comfort or gratitude before the card is even opened.</p></div></article>
+          <article><span>02</span><div><h3>Create a memory anchor</h3><p>The colour, scent and moment of receiving flowers stay connected long after the petals have gone.</p></div></article>
+          <article><span>03</span><div><h3>Make it unmistakably theirs</h3><p>A custom palette and hand-selected stems show that this was chosen for one person—not everyone.</p></div></article>
+        </div>
+      </section>
+
       <section className="order section-pad" id="order">
         <div className="order-heading">
           <p className="eyebrow">How to order</p>
@@ -144,10 +270,46 @@ export default function Home() {
       </section>
 
       <footer>
-        <div className="footer-brand">L’Amour <em>Flowers</em></div>
-        <div className="footer-meta"><p>Luxury floral design studio<br />Ahmedabad, Gujarat</p><p>Pre-orders only<br />Doorstep delivery</p></div>
-        <a href={instagram} target="_blank" rel="noreferrer">Instagram <span>↗</span></a>
-        <p className="copyright">© {new Date().getFullYear()} L’Amour Flowers</p>
+        <div className="footer-topline">
+          <div>
+            <p className="eyebrow">Made with feeling in Ahmedabad</p>
+            <div className="footer-brand">L’Amour <em>Flowers</em></div>
+          </div>
+          <a className="footer-order" href={instagram} target="_blank" rel="noreferrer">Start an order <span>↗</span></a>
+        </div>
+        <div className="footer-info">
+          <div className="footer-statement">
+            <p>Flowers for the words you can’t quite find.</p>
+            <span>Hand-tied bouquets · Signature arrangements · Floral workshops</span>
+          </div>
+          <div className="footer-column">
+            <p>Explore</p>
+            <a href="#collections">Collections</a>
+            <a href="#flower-guide">Flower guide</a>
+            <a href="#occasion-guide">Occasion compass</a>
+            <a href="#story">Our studio</a>
+            <a href="#order">How to order</a>
+          </div>
+          <div className="footer-column">
+            <p>Studio</p>
+            <span>Suravi Das</span>
+            <small>Founder &amp; Botanist</small>
+            <span>Ahmedabad, Gujarat</span>
+            <span>Pre-orders only</span>
+            <span>Doorstep delivery</span>
+          </div>
+          <div className="footer-column footer-contact">
+            <p>Say hello</p>
+            <a href={instagram} target="_blank" rel="noreferrer">Instagram <span>↗</span></a>
+            <span>DM us with your date,<br />occasion and budget.</span>
+            <small>Flower availability changes with the season and local market.</small>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>© {new Date().getFullYear()} L’Amour Flowers</p>
+          <p>Luxury floral design studio · Ahmedabad</p>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </footer>
     </main>
   );
