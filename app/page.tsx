@@ -28,6 +28,8 @@ const gallery = [
   { src: "/flowers/pastel-box.jpg", alt: "Pastel flower arrangement in a pink handled box", className: "gallery-b" },
   { src: "/flowers/mirror-bouquet.jpg", alt: "Round mirror bouquet edged with sunflowers and roses", className: "gallery-c" },
   { src: "/flowers/pink-wrap.jpg", alt: "Happy customer holding a pink wrapped bouquet", className: "gallery-d" },
+  { src: "/flowers/sunflower-box.jpg", alt: "Sunflowers and white flowers arranged in a gift box", className: "gallery-e" },
+  { src: "/flowers/rose-craft.jpg", alt: "Florist handcrafting a dense pink rose arrangement", className: "gallery-f" },
 ];
 
 export default function Home() {
@@ -62,7 +64,7 @@ export default function Home() {
         <div className="hero-art" aria-label="A signature L’Amour floral arrangement">
           <div className="sun-bubble" aria-hidden="true">✽</div>
           <div className="hero-photo-wrap">
-            <Image className="hero-photo" src="/flowers/pastel-box.jpg" alt="Colourful L’Amour flower arrangement in a pink handled box" fill priority sizes="(max-width: 800px) 86vw, 43vw" />
+            <Image className="hero-photo" src="/flowers/pastel-box.jpg" alt="Colourful L’Amour flower arrangement in a pink handled box" fill priority unoptimized sizes="(max-width: 800px) 86vw, 43vw" />
           </div>
           <div className="clay-tag tag-one">made<br />with care</div>
           <div className="clay-tag tag-two">fresh<br />&amp; joyful</div>
@@ -94,7 +96,7 @@ export default function Home() {
 
       <section className="story" id="story">
         <div className="story-image">
-          <Image src="/flowers/florist.jpg" alt="A L’Amour florist arranging flowers outdoors" fill sizes="(max-width: 800px) 100vw, 50vw" />
+          <Image src="/flowers/florist.jpg" alt="A L’Amour florist arranging flowers outdoors" fill unoptimized sizes="(max-width: 800px) 100vw, 50vw" />
           <span className="story-sticker">locally<br />made ♥</span>
         </div>
         <div className="story-copy">
@@ -114,7 +116,7 @@ export default function Home() {
         <div className="gallery-grid">
           {gallery.map((item) => (
             <figure className={item.className} key={item.src}>
-              <Image src={item.src} alt={item.alt} fill sizes="(max-width: 700px) 92vw, 40vw" />
+              <Image src={item.src} alt={item.alt} fill unoptimized sizes="(max-width: 700px) 92vw, 40vw" />
             </figure>
           ))}
           <div className="gallery-quote"><span>“</span><p>Say it with<br /><em>something beautiful.</em></p></div>
