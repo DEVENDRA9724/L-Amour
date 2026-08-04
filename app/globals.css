@@ -81,6 +81,10 @@ h2 { font-family: var(--font-display); font-size: clamp(52px, 6.4vw, 95px); font
 .story-copy h2 em { color: var(--pink); }
 .story-copy .lead { font-family: var(--font-display); font-size: 25px; line-height: 1.35; }
 .story-copy > p:not(.eyebrow):not(.lead) { max-width: 560px; font-size: 15px; line-height: 1.7; color: rgba(255,250,242,.75); }
+.founder-line { display: flex; align-items: center; gap: 15px; margin-top: 18px; }
+.founder-monogram { width: 58px; height: 58px; border-radius: 20px; display: grid; place-items: center; background: var(--pink); color: var(--ink); font-family: var(--font-display); font-size: 19px; font-style: italic; box-shadow: inset -6px -8px 13px rgba(105,47,66,.13), 5px 6px 0 rgba(0,0,0,.16); transform: rotate(-4deg); }
+.founder-line p { margin: 0; font-size: 13px; line-height: 1.45; color: rgba(255,250,242,.72); }
+.founder-line strong { color: var(--cream); font-family: var(--font-display); font-size: 21px; }
 .story-note { margin-top: 25px; padding-top: 25px; border-top: 1px solid rgba(255,255,255,.25); display: flex; gap: 20px; }
 .story-note > span { color: var(--yellow); font-size: 28px; }
 .story-note p { margin: 0; line-height: 1.5; font-size: 14px; }

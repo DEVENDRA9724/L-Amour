@@ -104,6 +104,10 @@ export default function Home() {
           <h2>A love language,<br /><em>in full bloom.</em></h2>
           <p className="lead">L’Amour is an Ahmedabad floral design studio for people who want their gifts to feel deeply personal.</p>
           <p>Every bouquet begins with your story. We bring it to life through unexpected colour, playful textures and beautiful seasonal flowers—then hand it over, ready for its main-character moment.</p>
+          <div className="founder-line">
+            <span className="founder-monogram">SD</span>
+            <p><strong>Suravi Das</strong><br />Founder &amp; Botanist</p>
+          </div>
           <div className="story-note"><span>✦</span><p><strong>Always made to order</strong><br />Pre-ordering gives us the time to source and compose your flowers with intention.</p></div>
         </div>
       </section>
